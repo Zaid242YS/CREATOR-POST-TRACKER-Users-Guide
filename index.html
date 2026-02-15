@@ -1,0 +1,1135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creator Post Tracker - User Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tiktok-red: #FE2C55;
+            --tiktok-cyan: #25F4EE;
+            --tiktok-black: #010101;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #fff;
+            line-height: 1.8;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(254, 44, 85, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(37, 244, 238, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, var(--tiktok-cyan), var(--tiktok-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.3rem;
+            color: var(--tiktok-cyan);
+            margin-bottom: 20px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .toc {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .toc h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--tiktok-cyan);
+        }
+
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .toc-list li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .toc-list li a:hover {
+            background: rgba(254, 44, 85, 0.2);
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .toc-list li a .num {
+            background: var(--gradient-2);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        section:hover {
+            border-color: rgba(254, 44, 85, 0.3);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .section-icon.red { background: var(--gradient-2); }
+        .section-icon.cyan { background: var(--gradient-3); }
+        .section-icon.green { background: var(--gradient-4); }
+        .section-icon.purple { background: var(--gradient-1); }
+        .section-icon.orange { background: var(--gradient-5); }
+
+        h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+
+        h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.2rem;
+            color: var(--tiktok-cyan);
+            margin: 25px 0 15px 0;
+        }
+
+        p {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--tiktok-red);
+        }
+
+        .feature-card .emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .feature-card .title {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .feature-card .desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 20px;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--tiktok-red), var(--tiktok-cyan));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.15), rgba(37, 244, 238, 0.1));
+            border-left: 4px solid var(--tiktok-red);
+            border-radius: 0 15px 15px 0;
+            padding: 20px 25px;
+            margin: 20px 0;
+        }
+
+        .highlight-box.tip {
+            border-left-color: var(--tiktok-cyan);
+            background: linear-gradient(135deg, rgba(37, 244, 238, 0.15), rgba(102, 126, 234, 0.1));
+        }
+
+        .highlight-box.warning {
+            border-left-color: #ff9800;
+            background: linear-gradient(135deg, rgba(255, 152, 0, 0.15), rgba(255, 87, 34, 0.1));
+        }
+
+        .highlight-box .label {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--tiktok-red);
+        }
+
+        .highlight-box.tip .label { color: var(--tiktok-cyan); }
+        .highlight-box.warning .label { color: #ff9800; }
+
+        .program-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .program-table th,
+        .program-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .program-table th {
+            background: rgba(254, 44, 85, 0.2);
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .program-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .program-table .emoji-cell {
+            font-size: 1.5rem;
+            text-align: center;
+            width: 60px;
+        }
+
+        .platform-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .platform-badge.tiktok { background: rgba(254, 44, 85, 0.3); border: 1px solid var(--tiktok-red); }
+        .platform-badge.instagram { background: rgba(228, 64, 95, 0.3); border: 1px solid #E4405F; }
+        .platform-badge.youtube { background: rgba(255, 0, 0, 0.3); border: 1px solid #FF0000; }
+        .platform-badge.twitter { background: rgba(29, 161, 242, 0.3); border: 1px solid #1DA1F2; }
+        .platform-badge.facebook { background: rgba(24, 119, 242, 0.3); border: 1px solid #1877F2; }
+        .platform-badge.linkedin { background: rgba(10, 102, 194, 0.3); border: 1px solid #0A66C2; }
+        .platform-badge.pinterest { background: rgba(189, 8, 28, 0.3); border: 1px solid #BD081C; }
+        .platform-badge.threads { background: rgba(255, 255, 255, 0.1); border: 1px solid #fff; }
+
+        .keyboard-shortcut {
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            padding: 3px 10px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 0 3px;
+        }
+
+        .button-demo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin: 5px;
+        }
+
+        .button-demo.primary { background: linear-gradient(135deg, var(--tiktok-red), #ff6b6b); }
+        .button-demo.secondary { background: linear-gradient(135deg, var(--tiktok-cyan), #00d4aa); color: #000; }
+        .button-demo.danger { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+
+        .faq-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(254, 44, 85, 0.1);
+        }
+
+        .faq-question .q-icon {
+            background: var(--gradient-2);
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .faq-answer {
+            padding: 0 20px 20px 65px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--tiktok-cyan), var(--tiktok-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .bismillah {
+            text-align: center;
+            font-family: 'Permanent Marker', cursive;
+            font-size: 1.1rem;
+            color: var(--tiktok-cyan);
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 1.8rem; }
+            section { padding: 25px; }
+            .step-list li { padding-left: 45px; }
+        }
+
+        /* Print styles */
+        @media print {
+            body { background: #fff; color: #000; }
+            .bg-pattern { display: none; }
+            section { border: 1px solid #ccc; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="container">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+        
+        <header>
+            <h1 class="logo">📱 CREATOR POST TRACKER</h1>
+            <p class="subtitle">Complete User Guide</p>
+            <span class="version-badge">Version 1.0 | December 2025</span>
+        </header>
+
+        <!-- Table of Contents -->
+        <nav class="toc">
+            <h2>📑 Table of Contents</h2>
+            <ul class="toc-list">
+                <li><a href="#overview"><span class="num">1</span> Overview & Purpose</a></li>
+                <li><a href="#getting-started"><span class="num">2</span> Getting Started</a></li>
+                <li><a href="#camera-timer"><span class="num">3</span> Camera & Timer</a></li>
+                <li><a href="#daily-reminder"><span class="num">4</span> Daily Reminders</a></li>
+                <li><a href="#niche"><span class="num">5</span> Setting Your Niche</a></li>
+                <li><a href="#tiktok-programs"><span class="num">6</span> TikTok Programs</a></li>
+                <li><a href="#platforms"><span class="num">7</span> Posting Platforms</a></li>
+                <li><a href="#post-tracker"><span class="num">8</span> Post Tracker</a></li>
+                <li><a href="#writing"><span class="num">9</span> Free Writing Tool</a></li>
+                <li><a href="#data"><span class="num">10</span> Data Management</a></li>
+                <li><a href="#faq"><span class="num">11</span> FAQ & Troubleshooting</a></li>
+            </ul>
+        </nav>
+
+        <!-- Section 1: Overview -->
+        <section id="overview">
+            <div class="section-header">
+                <div class="section-icon red">🎯</div>
+                <h2>Overview & Purpose</h2>
+            </div>
+            
+            <p>The <strong>Creator Post Tracker</strong> is a comprehensive tool designed to help content creators maintain consistent daily posting habits on TikTok and other social media platforms. Built with the creator economy in mind, this tool addresses the #1 challenge creators face: <em>consistency</em>.</p>
+            
+            <h3>Why This Tool Exists</h3>
+            <p>Research shows that creators who post daily grow their following 3-5x faster than those who post sporadically. This tool provides the structure, reminders, and tracking you need to build an unstoppable posting habit.</p>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="emoji">⏰</div>
+                    <div class="title">Daily Reminders</div>
+                    <div class="desc">Never forget to post</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📸</div>
+                    <div class="title">3-Min Timer</div>
+                    <div class="desc">Perfect video length</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📊</div>
+                    <div class="title">Streak Tracking</div>
+                    <div class="desc">Gamify your consistency</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">✍️</div>
+                    <div class="title">Script Writing</div>
+                    <div class="desc">Plan your content</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🚀</div>
+                    <div class="title">Quick Launch</div>
+                    <div class="desc">8 platforms, 1 click</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🎁</div>
+                    <div class="title">TikTok Programs</div>
+                    <div class="desc">Track monetization</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Getting Started -->
+        <section id="getting-started">
+            <div class="section-header">
+                <div class="section-icon cyan">🚀</div>
+                <h2>Getting Started</h2>
+            </div>
+            
+            <h3>Quick Setup (5 Minutes)</h3>
+            <ol class="step-list">
+                <li><strong>Open the Tool</strong> - Launch the Creator Post Tracker HTML file in any modern web browser (Chrome, Firefox, Safari, Edge recommended).</li>
+                <li><strong>Set Your Niche</strong> - Enter your content niche in the "Your Niche" section. This helps you stay focused on your content theme.</li>
+                <li><strong>Configure Reminder Time</strong> - Set your preferred daily posting time. Choose a time when you're typically energized and available.</li>
+                <li><strong>Enable Browser Notifications</strong> - When prompted, allow notifications so you receive daily reminders.</li>
+                <li><strong>Select Active TikTok Programs</strong> - Click on the programs you're enrolled in to track your monetization streams.</li>
+            </ol>
+
+            <div class="highlight-box tip">
+                <div class="label">💡 Pro Tip</div>
+                <p>All your settings are automatically saved to your browser's local storage. Your data persists even if you close the browser or restart your computer!</p>
+            </div>
+
+            <h3>System Requirements</h3>
+            <p>The Creator Post Tracker works on any device with a modern web browser:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>✅ Desktop computers (Windows, Mac, Linux)</li>
+                <li>✅ Tablets (iPad, Android tablets)</li>
+                <li>✅ Smartphones (iPhone, Android)</li>
+                <li>✅ No internet required after initial load</li>
+                <li>✅ No installation needed</li>
+            </ul>
+        </section>
+
+        <!-- Section 3: Camera & Timer -->
+        <section id="camera-timer">
+            <div class="section-header">
+                <div class="section-icon green">📸</div>
+                <h2>Camera & 3-Minute Timer</h2>
+            </div>
+            
+            <p>The prominent camera reminder section at the top serves as your daily call-to-action. The 3-minute timer is specifically designed for optimal TikTok content length.</p>
+            
+            <h3>Why 3 Minutes?</h3>
+            <p>TikTok's algorithm favors videos between 1-3 minutes for the following reasons:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>Long enough to provide real value</li>
+                <li>Short enough to maintain attention</li>
+                <li>Qualifies for TikTok's Creator Rewards program</li>
+                <li>Ideal for storytelling and tutorials</li>
+            </ul>
+
+            <h3>Using the Timer</h3>
+            <ol class="step-list">
+                <li><strong>Prepare Your Shot</strong> - Set up your phone camera, check lighting, and frame your shot before starting the timer.</li>
+                <li><strong>Click "▶️ Start Timer"</strong> - The countdown begins from 3:00 and counts down in real-time.</li>
+                <li><strong>Record Your Content</strong> - Speak to your niche topic while the timer runs. Glance at it to pace yourself.</li>
+                <li><strong>Finish Strong</strong> - When the timer hits 0:00, you'll receive an alert. Wrap up with a call-to-action!</li>
+            </ol>
+
+            <div class="highlight-box">
+                <div class="label">🎬 Recording Tip</div>
+                <p>Open this tool on your laptop/desktop while recording on your phone. Position the screen where you can see the timer countdown while filming!</p>
+            </div>
+
+            <h3>Timer Controls</h3>
+            <div style="margin: 15px 0;">
+                <span class="button-demo primary">▶️ Start Timer</span>
+                <span class="button-demo secondary">🔄 Reset</span>
+            </div>
+            <p><strong>Start Timer:</strong> Begins the 3-minute countdown<br>
+            <strong>Reset:</strong> Stops and resets timer back to 3:00</p>
+        </section>
+
+        <!-- Section 4: Daily Reminder -->
+        <section id="daily-reminder">
+            <div class="section-header">
+                <div class="section-icon purple">⏰</div>
+                <h2>Daily Reminder System</h2>
+            </div>
+            
+            <p>Consistency is king in content creation. The daily reminder system ensures you never miss a posting day.</p>
+
+            <h3>Setting Up Reminders</h3>
+            <ol class="step-list">
+                <li><strong>Choose Your Time</strong> - Use the time picker to select when you want to be reminded daily.</li>
+                <li><strong>Click "Set Daily Reminder"</strong> - This saves your preference and requests notification permissions.</li>
+                <li><strong>Allow Notifications</strong> - When your browser asks for permission, click "Allow" to receive alerts.</li>
+            </ol>
+
+            <div class="highlight-box tip">
+                <div class="label">⏰ Best Times to Post</div>
+                <p><strong>Morning:</strong> 7-9 AM (catch early scrollers)<br>
+                <strong>Lunch:</strong> 12-2 PM (break time viewers)<br>
+                <strong>Evening:</strong> 7-9 PM (peak engagement)<br>
+                <strong>Night:</strong> 10 PM-12 AM (night owls)</p>
+            </div>
+
+            <h3>How Notifications Work</h3>
+            <p>At your set time, if the browser tab is open (even in background), you'll receive a browser notification with the message: <em>"🎬 Time to Post! Grab your phone and record your 3-minute TikTok about your niche!"</em></p>
+
+            <div class="highlight-box warning">
+                <div class="label">⚠️ Important Note</div>
+                <p>Browser notifications only work when the tool is open in a browser tab. For more reliable reminders, also set an alarm on your phone!</p>
+            </div>
+        </section>
+
+        <!-- Section 5: Niche -->
+        <section id="niche">
+            <div class="section-header">
+                <div class="section-icon orange">🎯</div>
+                <h2>Setting Your Niche</h2>
+            </div>
+            
+            <p>Your niche is your content focus area. Defining it clearly helps you stay consistent and build a loyal audience.</p>
+
+            <h3>How to Set Your Niche</h3>
+            <ol class="step-list">
+                <li><strong>Type Your Niche</strong> - Enter your content focus in the input field (e.g., "Halal Investing Tips", "Home Cooking", "Tech Reviews").</li>
+                <li><strong>Click "Save Niche"</strong> - Your niche is saved and displayed prominently.</li>
+                <li><strong>Reference Daily</strong> - Every time you log a post, your niche is attached to help you track content consistency.</li>
+            </ol>
+
+            <h3>Niche Examples by Category</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="emoji">💰</div>
+                    <div class="title">Finance</div>
+                    <div class="desc">Halal investing, budgeting, crypto, real estate</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🍳</div>
+                    <div class="title">Food</div>
+                    <div class="desc">Recipes, restaurant reviews, meal prep</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">💪</div>
+                    <div class="title">Fitness</div>
+                    <div class="desc">Workouts, nutrition, transformation</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📚</div>
+                    <div class="title">Education</div>
+                    <div class="desc">Language learning, study tips, tutorials</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🕌</div>
+                    <div class="title">Islamic</div>
+                    <div class="desc">Quran, hadith, daily reminders, lifestyle</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">💼</div>
+                    <div class="title">Business</div>
+                    <div class="desc">Entrepreneurship, marketing, productivity</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: TikTok Programs -->
+        <section id="tiktok-programs">
+            <div class="section-header">
+                <div class="section-icon red">🎁</div>
+                <h2>TikTok Programs Reference</h2>
+            </div>
+            
+            <p>Track which TikTok monetization programs you're enrolled in. Click any program badge to mark it as active (highlighted). Your selections are saved automatically.</p>
+
+            <table class="program-table">
+                <thead>
+                    <tr>
+                        <th>Icon</th>
+                        <th>Program</th>
+                        <th>Description & Requirements</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="emoji-cell">💰</td>
+                        <td><strong>Creator Fund</strong></td>
+                        <td>Original monetization program. Requires 10K followers, 100K views in 30 days. Being phased out in favor of Creator Rewards.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">🎁</td>
+                        <td><strong>Creator Rewards</strong></td>
+                        <td>New program with higher payouts. Requires 10K followers, videos 1+ min. Pays based on qualified views and engagement.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">🛍️</td>
+                        <td><strong>TikTok Shop</strong></td>
+                        <td>Sell products directly. Requires 1K followers for affiliate, 5K for your own shop. Commission-based earnings.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">📺</td>
+                        <td><strong>LIVE Gifts</strong></td>
+                        <td>Receive virtual gifts during livestreams. Requires 1K followers, 18+ years. Convert gifts to diamonds, then cash.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">🤝</td>
+                        <td><strong>Creator Marketplace</strong></td>
+                        <td>Connect with brands for sponsored content. Requires 100K followers. Negotiate deals directly with brands.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">📈</td>
+                        <td><strong>Pulse Ads</strong></td>
+                        <td>Premium ad placement program. Top 4% of videos get brand ads. Revenue share model.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">🎵</td>
+                        <td><strong>Sound Library</strong></td>
+                        <td>Access commercial-use music. Available to all creators. Great for avoiding copyright issues.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">✨</td>
+                        <td><strong>Effect House</strong></td>
+                        <td>Create custom AR effects. Open to all. Effects that go viral can earn through the Effect Creator Rewards.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">🎬</td>
+                        <td><strong>Series</strong></td>
+                        <td>Sell premium content collections. Requires 10K followers. Set your own price for exclusive content.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">💎</td>
+                        <td><strong>LIVE Subscription</strong></td>
+                        <td>Monthly subscriber model for LIVE. Requires LIVE access + consistent streaming. Recurring revenue.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">🔗</td>
+                        <td><strong>Video Gifts</strong></td>
+                        <td>Receive gifts on regular videos (not just LIVE). Expanding to more creators. Lower barrier than LIVE.</td>
+                    </tr>
+                    <tr>
+                        <td class="emoji-cell">💵</td>
+                        <td><strong>Tips</strong></td>
+                        <td>Direct tips from followers. Requires 100K followers, 18+. Fans tip directly, you keep majority.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box tip">
+                <div class="label">💡 Monetization Strategy</div>
+                <p>Don't rely on just one program! The most successful creators diversify across Creator Rewards (video views), TikTok Shop (product sales), and LIVE Gifts (real-time engagement).</p>
+            </div>
+        </section>
+
+        <!-- Section 7: Platforms -->
+        <section id="platforms">
+            <div class="section-header">
+                <div class="section-icon cyan">🚀</div>
+                <h2>Quick Launch Platforms</h2>
+            </div>
+            
+            <p>Maximize your content reach by cross-posting to multiple platforms. Each button opens the respective platform's upload/compose page in a new tab.</p>
+
+            <h3>Supported Platforms</h3>
+            <div class="platform-badges">
+                <span class="platform-badge tiktok">📱 TikTok</span>
+                <span class="platform-badge instagram">📷 Instagram</span>
+                <span class="platform-badge youtube">▶️ YouTube</span>
+                <span class="platform-badge twitter">🐦 X/Twitter</span>
+                <span class="platform-badge facebook">👥 Facebook</span>
+                <span class="platform-badge linkedin">💼 LinkedIn</span>
+                <span class="platform-badge pinterest">📌 Pinterest</span>
+                <span class="platform-badge threads">🧵 Threads</span>
+            </div>
+
+            <h3>Cross-Posting Strategy</h3>
+            <table class="program-table">
+                <thead>
+                    <tr>
+                        <th>Platform</th>
+                        <th>Best Content Type</th>
+                        <th>Optimal Length</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>TikTok</strong></td>
+                        <td>Trending, entertaining, educational</td>
+                        <td>1-3 minutes</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Instagram Reels</strong></td>
+                        <td>Aesthetic, lifestyle, behind-scenes</td>
+                        <td>15-90 seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>YouTube Shorts</strong></td>
+                        <td>Tutorials, tips, clips</td>
+                        <td>Under 60 seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>X/Twitter</strong></td>
+                        <td>Commentary, news, opinions</td>
+                        <td>Under 2:20</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Facebook Reels</strong></td>
+                        <td>Family-friendly, shareable</td>
+                        <td>15-90 seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>LinkedIn</strong></td>
+                        <td>Professional, educational, business</td>
+                        <td>30 sec - 3 min</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pinterest</strong></td>
+                        <td>DIY, recipes, inspiration</td>
+                        <td>15-60 seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Threads</strong></td>
+                        <td>Conversations, updates, text-heavy</td>
+                        <td>Under 5 min</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <div class="label">🔄 Repurposing Workflow</div>
+                <p><strong>1.</strong> Record your 3-min TikTok<br>
+                <strong>2.</strong> Post to TikTok with trending sounds<br>
+                <strong>3.</strong> Remove watermark for Instagram/YouTube<br>
+                <strong>4.</strong> Cut shorter clips for Twitter/Threads<br>
+                <strong>5.</strong> Add professional caption for LinkedIn</p>
+            </div>
+        </section>
+
+        <!-- Section 8: Post Tracker -->
+        <section id="post-tracker">
+            <div class="section-header">
+                <div class="section-icon purple">📊</div>
+                <h2>Post Tracker & Streaks</h2>
+            </div>
+            
+            <p>The heart of the tool! Track every post you make, build streaks, and visualize your consistency journey.</p>
+
+            <h3>Logging a Post</h3>
+            <ol class="step-list">
+                <li><strong>Create Your Content</strong> - Record and post your video to your platform(s) of choice.</li>
+                <li><strong>Return to the Tracker</strong> - Come back to this tool after posting.</li>
+                <li><strong>Click "✅ Log Today's Post"</strong> - This records the current date, time, your niche, and active TikTok programs.</li>
+                <li><strong>Watch Your Stats Grow!</strong> - Your total posts, streak, and weekly count update instantly.</li>
+            </ol>
+
+            <h3>Understanding Your Stats</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="emoji">📈</div>
+                    <div class="title">Total Posts</div>
+                    <div class="desc">Lifetime count of all logged posts</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">🔥</div>
+                    <div class="title">Day Streak</div>
+                    <div class="desc">Consecutive days with at least one post</div>
+                </div>
+                <div class="feature-card">
+                    <div class="emoji">📅</div>
+                    <div class="title">This Week</div>
+                    <div class="desc">Posts in the last 7 days</div>
+                </div>
+            </div>
+
+            <h3>Streak System Explained</h3>
+            <p>Your streak counts consecutive calendar days where you logged at least one post. The system checks from today backwards:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>✅ Posted today + yesterday + day before = 3 day streak</li>
+                <li>❌ Missed yesterday = streak resets to 1 (if you posted today)</li>
+                <li>🔥 Keep the streak alive by posting daily!</li>
+            </ul>
+
+            <div class="highlight-box warning">
+                <div class="label">⚠️ Don't Break the Chain!</div>
+                <p>Studies show that once you break a streak, motivation drops significantly. Treat your streak like a sacred commitment. Even a simple 30-second video counts!</p>
+            </div>
+
+            <h3>Post Entry Details</h3>
+            <p>Each logged post shows:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li><strong>Post Number:</strong> Sequential count (newest = highest)</li>
+                <li><strong>Date:</strong> Day of week + full date</li>
+                <li><strong>Time:</strong> Exact time you logged the post</li>
+                <li><strong>Niche:</strong> Your saved content focus area</li>
+                <li><strong>Programs:</strong> Which TikTok programs were active</li>
+                <li><strong>Delete Button:</strong> Remove erroneous entries (×)</li>
+            </ul>
+        </section>
+
+        <!-- Section 9: Writing Tool -->
+        <section id="writing">
+            <div class="section-header">
+                <div class="section-icon orange">✍️</div>
+                <h2>Free Writing & Script Tool</h2>
+            </div>
+            
+            <p>Plan your content before recording! The free writing section is your digital notepad for brainstorming, scripting, and organizing your video ideas.</p>
+
+            <h3>Writing Area Features</h3>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li><strong>Auto-Save:</strong> Your writing saves automatically as you type</li>
+                <li><strong>Word Count:</strong> Track your script length in real-time</li>
+                <li><strong>Character Count:</strong> Useful for caption limits</li>
+                <li><strong>Resizable:</strong> Drag the corner to make the area larger</li>
+            </ul>
+
+            <h3>Quick Insert Templates</h3>
+            <p>Click these buttons to instantly add proven content structures:</p>
+            
+            <div style="margin: 20px 0;">
+                <span class="button-demo secondary" style="font-size: 0.9rem;">🪝 Add Hook Template</span>
+            </div>
+            <p>Inserts proven hook formulas like "Stop scrolling if you...", "Nobody talks about this but...", etc.</p>
+
+            <div style="margin: 20px 0;">
+                <span class="button-demo secondary" style="font-size: 0.9rem;">📢 Add CTA</span>
+            </div>
+            <p>Adds call-to-action ideas like "Follow for more tips!", "Save this for later!", etc.</p>
+
+            <div style="margin: 20px 0;">
+                <span class="button-demo secondary" style="font-size: 0.9rem;">🏷️ Hashtag Ideas</span>
+            </div>
+            <p>Provides a starter set of trending hashtags to customize for your niche.</p>
+
+            <div style="margin: 20px 0;">
+                <span class="button-demo secondary" style="font-size: 0.9rem;">📐 Video Structure</span>
+            </div>
+            <p>Inserts a complete 3-minute video structure with timestamps for each section.</p>
+
+            <h3>Writing Tool Controls</h3>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li><strong>📋 Copy:</strong> Copies all text to clipboard for pasting elsewhere</li>
+                <li><strong>🗑️ Clear:</strong> Erases all writing (with confirmation)</li>
+                <li><strong>💾 Save:</strong> Manually saves your writing (auto-save also runs)</li>
+            </ul>
+
+            <div class="highlight-box tip">
+                <div class="label">📝 Script Writing Tips</div>
+                <p><strong>Hook (0-3 sec):</strong> Start with a pattern interrupt<br>
+                <strong>Promise (3-10 sec):</strong> Tell them what they'll learn<br>
+                <strong>Deliver (10 sec - 2:30):</strong> Give the value<br>
+                <strong>CTA (last 30 sec):</strong> Tell them what to do next</p>
+            </div>
+        </section>
+
+        <!-- Section 10: Data Management -->
+        <section id="data">
+            <div class="section-header">
+                <div class="section-icon green">💾</div>
+                <h2>Data Management</h2>
+            </div>
+            
+            <p>All your data is stored locally in your browser. Here's how to manage it:</p>
+
+            <h3>Data Storage</h3>
+            <p>The tool uses your browser's <strong>localStorage</strong> to save:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>All logged posts with timestamps</li>
+                <li>Your saved niche</li>
+                <li>Active TikTok programs</li>
+                <li>Daily reminder time setting</li>
+                <li>Free writing content</li>
+            </ul>
+
+            <div class="highlight-box tip">
+                <div class="label">💡 Privacy Note</div>
+                <p>Your data never leaves your device. Nothing is sent to any server. This is a fully offline-capable tool!</p>
+            </div>
+
+            <h3>Export Data</h3>
+            <p>Click <span class="button-demo secondary" style="font-size: 0.85rem; padding: 8px 16px;">📤 Export Data</span> to download a JSON file containing all your data. Use this for:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>Backing up your posting history</li>
+                <li>Moving to a new device/browser</li>
+                <li>Analyzing your posting patterns</li>
+                <li>Creating reports or spreadsheets</li>
+            </ul>
+
+            <h3>Clear All Data</h3>
+            <p>Click <span class="button-demo danger" style="font-size: 0.85rem; padding: 8px 16px;">🗑️ Clear All</span> to completely reset the tool. This action:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>❌ Deletes ALL logged posts</li>
+                <li>❌ Removes your saved niche</li>
+                <li>❌ Clears active programs</li>
+                <li>❌ Erases all writing</li>
+                <li>❌ Resets reminder settings</li>
+            </ul>
+
+            <div class="highlight-box warning">
+                <div class="label">⚠️ Warning</div>
+                <p>Clear All is <strong>permanent and irreversible</strong>. Export your data first if you want to keep a backup!</p>
+            </div>
+
+            <h3>Browser Data Persistence</h3>
+            <p>Your data persists across:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>✅ Closing and reopening the browser</li>
+                <li>✅ Restarting your computer</li>
+                <li>✅ Multiple sessions over days/weeks/months</li>
+            </ul>
+            <p>Your data is <strong>cleared</strong> if you:</p>
+            <ul style="margin-left: 20px; color: rgba(255,255,255,0.8);">
+                <li>❌ Clear browser cache/data</li>
+                <li>❌ Use private/incognito mode</li>
+                <li>❌ Use a different browser</li>
+                <li>❌ Use a different device</li>
+            </ul>
+        </section>
+
+        <!-- Section 11: FAQ -->
+        <section id="faq">
+            <div class="section-header">
+                <div class="section-icon red">❓</div>
+                <h2>FAQ & Troubleshooting</h2>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    Why didn't I get a notification reminder?
+                </div>
+                <div class="faq-answer">
+                    Notifications require: (1) The tool must be open in a browser tab, (2) You must have allowed notification permissions, (3) Your device's Do Not Disturb must be off. For reliable reminders, also set a phone alarm.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    My data disappeared! What happened?
+                </div>
+                <div class="faq-answer">
+                    This usually happens if you cleared your browser data, used private/incognito mode, or switched browsers. Always export your data regularly as a backup. Unfortunately, lost local storage data cannot be recovered.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    Can I use this on my phone?
+                </div>
+                <div class="faq-answer">
+                    Yes! The tool is fully responsive. Open the HTML file in your mobile browser (Safari, Chrome). For best experience on iOS, you can "Add to Home Screen" to use it like an app.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    How do I sync data between devices?
+                </div>
+                <div class="faq-answer">
+                    Currently, there's no automatic sync. Use Export Data on one device, transfer the JSON file, and you can reference it on the other device. A cloud sync feature may be added in future versions.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    The platform links don't work properly. Why?
+                </div>
+                <div class="faq-answer">
+                    Platform links open the web versions. If you're logged out, you'll see a login page first. For the best upload experience, use the native apps on your phone after recording your content.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    Can I log multiple posts per day?
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Click "Log Today's Post" as many times as you want. Each entry is timestamped separately. Your streak counts days with at least one post, so multiple daily posts don't multiply streaks.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    What if I accidentally logged a post?
+                </div>
+                <div class="faq-answer">
+                    Click the × button on any post entry to delete it. This action is immediate but only affects that single entry. Your stats will recalculate automatically.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span class="q-icon">Q</span>
+                    Is my data private and secure?
+                </div>
+                <div class="faq-answer">
+                    Yes! All data stays on your device in localStorage. Nothing is transmitted to any server. Your posting history, notes, and settings are completely private.
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">Creator Post Tracker</div>
+            <p class="footer-text">Built with ❤️ for content creators everywhere</p>
+            <p class="footer-text" style="margin-top: 10px;">Version 1.0 | Developed by Balanced Middle Path Solutions</p>
+            <p class="footer-text" style="margin-top: 20px; font-style: italic;">"Consistency beats intensity. Show up daily."</p>
+        </footer>
+    </div>
+</body>
+</html>
